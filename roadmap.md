@@ -1,0 +1,1 @@
+- [ ] Build EUROPA as a frontend-only 3D universe explorer, with a mock entry screen, celestial catalog, and social gathering preview.
