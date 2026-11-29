@@ -70,6 +70,15 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-void: var(--void);
+  --color-glass: var(--glass);
+  --color-radiance: var(--radiance);
+  --color-ember: var(--ember);
+  --color-ice: var(--ice);
+  --color-rose: var(--rose);
+  --color-leaf: var(--leaf);
+  --font-display: "Manrope", sans-serif;
+  --font-mono: "DM Mono", monospace;
 }
 
 :root {
@@ -110,38 +119,181 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0.105 0.012 245);
+  --foreground: oklch(0.94 0.018 95);
+  --card: oklch(0.16 0.018 242);
+  --card-foreground: oklch(0.94 0.018 95);
+  --popover: oklch(0.16 0.018 242);
+  --popover-foreground: oklch(0.94 0.018 95);
+  --primary: oklch(0.82 0.14 163);
+  --primary-foreground: oklch(0.14 0.025 239);
+  --secondary: oklch(0.21 0.022 246);
+  --secondary-foreground: oklch(0.91 0.018 91);
+  --muted: oklch(0.21 0.022 246);
+  --muted-foreground: oklch(0.69 0.026 213);
+  --accent: oklch(0.25 0.045 162);
+  --accent-foreground: oklch(0.91 0.018 91);
+  --destructive: oklch(0.68 0.19 25);
+  --destructive-foreground: oklch(0.97 0.014 88);
+  --border: oklch(0.85 0.025 213 / 14%);
+  --input: oklch(0.85 0.025 213 / 18%);
+  --ring: oklch(0.82 0.14 163);
+  --chart-1: oklch(0.82 0.14 163);
+  --chart-2: oklch(0.76 0.16 48);
+  --chart-3: oklch(0.8 0.12 218);
+  --chart-4: oklch(0.72 0.14 18);
+  --chart-5: oklch(0.79 0.13 104);
+  --sidebar: oklch(0.13 0.014 244);
+  --sidebar-foreground: oklch(0.94 0.018 95);
+  --sidebar-primary: oklch(0.82 0.14 163);
+  --sidebar-primary-foreground: oklch(0.14 0.025 239);
+  --sidebar-accent: oklch(0.21 0.022 246);
+  --sidebar-accent-foreground: oklch(0.91 0.018 91);
+  --sidebar-border: oklch(0.85 0.025 213 / 14%);
+  --sidebar-ring: oklch(0.82 0.14 163);
+  --void: oklch(0.09 0.014 245);
+  --glass: oklch(0.155 0.019 245);
+  --radiance: oklch(0.82 0.14 163);
+  --ember: oklch(0.77 0.16 49);
+  --ice: oklch(0.8 0.12 218);
+  --rose: oklch(0.74 0.14 20);
+  --leaf: oklch(0.8 0.13 106);
+}
+
+.europa-shell {
+  background-color: var(--void);
+  color: var(--foreground);
+  font-family: var(--font-display);
+}
+
+.europa-grid {
+  background-image:
+    radial-gradient(circle, color-mix(in oklab, var(--ice) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in oklab, var(--ice) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--ice) 7%, transparent) 1px, transparent 1px);
+  background-position: center center;
+  background-size: 34px 34px, 68px 68px, 68px 68px;
+  mask-image: radial-gradient(ellipse at center, black 12%, transparent 76%);
+}
+
+.glass-panel {
+  background: color-mix(in oklab, var(--glass) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  box-shadow: 0 22px 70px -34px color-mix(in oklab, var(--void) 94%, transparent);
+  backdrop-filter: blur(24px) saturate(130%);
+}
+
+.europa-orbit-mark {
+  border: 1px solid color-mix(in oklab, var(--radiance) 74%, transparent);
+  box-shadow: inset 0 0 0 5px color-mix(in oklab, var(--radiance) 7%, transparent),
+    0 0 30px -8px color-mix(in oklab, var(--radiance) 42%, transparent);
+}
+
+.europa-token-probe {
+  position: fixed;
+  inset: auto auto 0 -10000px;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.europa-pulse {
+  animation: europa-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes europa-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--radiance) 24%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--radiance) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.europa-canvas-layer canvas {
+  display: block;
+  touch-action: none;
+}
+
+.celestial-artwork {
+  background:
+    radial-gradient(ellipse at 49% 53%, color-mix(in oklab, var(--art-primary) 22%, transparent), transparent 56%),
+    linear-gradient(145deg, color-mix(in oklab, var(--art-secondary) 9%, var(--void)), var(--void));
+  isolation: isolate;
+}
+
+.celestial-artwork::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 40%, transparent) 0.7px, transparent 0.9px);
+  background-size: 41px 37px;
+  opacity: 0.3;
+}
+
+.celestial-artwork svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.celestial-artwork--planet,
+.celestial-artwork--exoplanet {
+  --art-primary: var(--ice);
+  --art-secondary: var(--radiance);
+  --art-accent: var(--ember);
+}
+
+.celestial-artwork--star {
+  --art-primary: var(--ember);
+  --art-secondary: var(--radiance);
+  --art-accent: var(--ice);
+}
+
+.celestial-artwork--nebula,
+.celestial-artwork--neutron-star {
+  --art-primary: var(--ember);
+  --art-secondary: var(--rose);
+  --art-accent: var(--ice);
+}
+
+.celestial-artwork--black-hole {
+  --art-primary: var(--rose);
+  --art-secondary: var(--ice);
+  --art-accent: var(--ember);
+}
+
+.celestial-artwork--galaxy {
+  --art-primary: var(--radiance);
+  --art-secondary: var(--ice);
+  --art-accent: var(--ember);
+}
+
+.celestial-artwork--cluster,
+.celestial-artwork--supercluster {
+  --art-primary: var(--leaf);
+  --art-secondary: var(--ice);
+  --art-accent: var(--radiance);
+}
+
+.celestial-artwork--signal {
+  --art-primary: var(--leaf);
+  --art-secondary: var(--ember);
+  --art-accent: var(--ice);
 }
 
 @layer base {

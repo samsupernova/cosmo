@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the client-rendered 3D universe in focused `src/game` scene, data, and interface modules so the root route can host the viewer without mixing astronomical content into route code.
