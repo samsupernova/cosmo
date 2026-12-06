@@ -10,23 +10,4 @@ An interactive, true-scale 3D observatory built with **React**, **Three.js / Rea
 
 Repository: https://github.com/samsupernova/cosmo
 
-## Local Development
 
-```sh
-npm install
-npm run dev
-```
-
-Create a `.env.local` file with your Supabase project credentials:
-
-```env
-VITE_SUPABASE_URL=your-supabase-project-url
-VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
-```
-
-## Deploying to Vercel
-
-1. Push this repository (`cosmo`) to GitHub.
-2. Import `samsupernova/cosmo` in Vercel (Nitro auto-detects Vercel and builds with zero extra config).
-3. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (plus optional `LOVABLE_API_KEY` for AI Copilot gateway calls) in Vercel Environment Variables.
-4. Add your deployed Vercel domain (`https://<your-app>.vercel.app`) under **Supabase Dashboard -> Authentication -> URL Configuration**.
