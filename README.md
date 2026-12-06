@@ -1,26 +1,32 @@
-# Cosmic Commons Explorer
+# COSMO — The Living Universe
 
-I am a b.tech CSE final year student. For my major project I would be building a 3d map of the observable universe. Users can explore the universe by zooming in, zooming out, and scrolling. From stars, planets, known exoplanets, black holes, nebula, neutron stars, and etc in milky way, to other galaxies, local groups, superclusters. clicking on each celestial body would pop a catalog which would display its name, description, image, temperature, and other information. I want this web app to be social, users can explore the cosmos and meet on celestial objects. There they can discuss, upload images, and vibe together. I would also like to add few easter eggs here and there, which users can find while exploring. Also build a beautiful login page to enter. The ui should be beautiful. for now just create frontend
+An interactive, true-scale 3D observatory built with **React**, **Three.js / React Three Fiber**, **TanStack Start**, **Tailwind CSS**, and **Supabase**.
 
-This project was built with [Lovable](https://lovable.dev).
+- **3D Universe (`/`)**: Travel seamlessly from Solar System ephemerides out across Milky Way stars, nebulae, black holes, galaxies, and the observable cosmic web.
+- **Earth Night Sky (`/earth`)**: Topocentric planetarium view with all 88 IAU constellations, horizon terrain occlusion, live satellite passes, and Bortle light-pollution controls.
+- **Cosmic Mix (`/cosmicMix`)**: N-body gravitational orbital sandbox with habitability scoring and shareable systems.
+- **Space News (`/news`) & Sky Analyzer (`/skyAnalyzer`)**: Live spaceflight dispatches, H-R classification, cluster detection, and constellation plate solving.
+- **Observer Profile (`/user`) & About (`/about`)**: Account management, saved targets, field observation logs, open-data credits, and suggestions.
 
-**Live app**: https://cosmic-commons-explorer.lovable.app
+Repository: https://github.com/samsupernova/cosmo
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4af70d6a-f679-43de-a64a-3d77de208b1a).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local Development
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Create a `.env.local` file with your Supabase project credentials:
+
+```env
+VITE_SUPABASE_URL=your-supabase-project-url
+VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+```
+
+## Deploying to Vercel
+
+1. Push this repository (`cosmo`) to GitHub.
+2. Import `samsupernova/cosmo` in Vercel (Nitro auto-detects Vercel and builds with zero extra config).
+3. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (plus optional `LOVABLE_API_KEY` for AI Copilot gateway calls) in Vercel Environment Variables.
+4. Add your deployed Vercel domain (`https://<your-app>.vercel.app`) under **Supabase Dashboard -> Authentication -> URL Configuration**.

@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CosmicMixRouteImport } from './routes/cosmicMix'
+import { Route as EarthRouteImport } from './routes/earth'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as SkyAnalyzerRouteImport } from './routes/skyAnalyzer'
+import { Route as UserRouteImport } from './routes/user'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CosmicMixRoute = CosmicMixRouteImport.update({
+  id: '/cosmicMix',
+  path: '/cosmicMix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EarthRoute = EarthRouteImport.update({
+  id: '/earth',
+  path: '/earth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkyAnalyzerRoute = SkyAnalyzerRouteImport.update({
+  id: '/skyAnalyzer',
+  path: '/skyAnalyzer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserRoute = UserRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/cosmicMix': typeof CosmicMixRoute
+  '/earth': typeof EarthRoute
+  '/news': typeof NewsRoute
+  '/skyAnalyzer': typeof SkyAnalyzerRoute
+  '/user': typeof UserRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/cosmicMix': typeof CosmicMixRoute
+  '/earth': typeof EarthRoute
+  '/news': typeof NewsRoute
+  '/skyAnalyzer': typeof SkyAnalyzerRoute
+  '/user': typeof UserRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/cosmicMix': typeof CosmicMixRoute
+  '/earth': typeof EarthRoute
+  '/news': typeof NewsRoute
+  '/skyAnalyzer': typeof SkyAnalyzerRoute
+  '/user': typeof UserRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/cosmicMix'
+    | '/earth'
+    | '/news'
+    | '/skyAnalyzer'
+    | '/user'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/cosmicMix'
+    | '/earth'
+    | '/news'
+    | '/skyAnalyzer'
+    | '/user'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/cosmicMix'
+    | '/earth'
+    | '/news'
+    | '/skyAnalyzer'
+    | '/user'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CosmicMixRoute: typeof CosmicMixRoute
+  EarthRoute: typeof EarthRoute
+  NewsRoute: typeof NewsRoute
+  SkyAnalyzerRoute: typeof SkyAnalyzerRoute
+  UserRoute: typeof UserRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cosmicMix': {
+      id: '/cosmicMix'
+      path: '/cosmicMix'
+      fullPath: '/cosmicMix'
+      preLoaderRoute: typeof CosmicMixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/earth': {
+      id: '/earth'
+      path: '/earth'
+      fullPath: '/earth'
+      preLoaderRoute: typeof EarthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skyAnalyzer': {
+      id: '/skyAnalyzer'
+      path: '/skyAnalyzer'
+      fullPath: '/skyAnalyzer'
+      preLoaderRoute: typeof SkyAnalyzerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user': {
+      id: '/user'
+      path: '/user'
+      fullPath: '/user'
+      preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CosmicMixRoute: CosmicMixRoute,
+  EarthRoute: EarthRoute,
+  NewsRoute: NewsRoute,
+  SkyAnalyzerRoute: SkyAnalyzerRoute,
+  UserRoute: UserRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

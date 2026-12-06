@@ -77,8 +77,9 @@
   --color-ice: var(--ice);
   --color-rose: var(--rose);
   --color-leaf: var(--leaf);
-  --font-display: "Manrope", sans-serif;
-  --font-mono: "DM Mono", monospace;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-wordmark: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
@@ -119,74 +120,123 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.105 0.012 245);
-  --foreground: oklch(0.94 0.018 95);
-  --card: oklch(0.16 0.018 242);
-  --card-foreground: oklch(0.94 0.018 95);
-  --popover: oklch(0.16 0.018 242);
-  --popover-foreground: oklch(0.94 0.018 95);
-  --primary: oklch(0.82 0.14 163);
-  --primary-foreground: oklch(0.14 0.025 239);
-  --secondary: oklch(0.21 0.022 246);
-  --secondary-foreground: oklch(0.91 0.018 91);
-  --muted: oklch(0.21 0.022 246);
-  --muted-foreground: oklch(0.69 0.026 213);
-  --accent: oklch(0.25 0.045 162);
-  --accent-foreground: oklch(0.91 0.018 91);
-  --destructive: oklch(0.68 0.19 25);
-  --destructive-foreground: oklch(0.97 0.014 88);
-  --border: oklch(0.85 0.025 213 / 14%);
-  --input: oklch(0.85 0.025 213 / 18%);
-  --ring: oklch(0.82 0.14 163);
-  --chart-1: oklch(0.82 0.14 163);
-  --chart-2: oklch(0.76 0.16 48);
-  --chart-3: oklch(0.8 0.12 218);
-  --chart-4: oklch(0.72 0.14 18);
-  --chart-5: oklch(0.79 0.13 104);
-  --sidebar: oklch(0.13 0.014 244);
-  --sidebar-foreground: oklch(0.94 0.018 95);
-  --sidebar-primary: oklch(0.82 0.14 163);
-  --sidebar-primary-foreground: oklch(0.14 0.025 239);
-  --sidebar-accent: oklch(0.21 0.022 246);
-  --sidebar-accent-foreground: oklch(0.91 0.018 91);
-  --sidebar-border: oklch(0.85 0.025 213 / 14%);
-  --sidebar-ring: oklch(0.82 0.14 163);
-  --void: oklch(0.09 0.014 245);
-  --glass: oklch(0.155 0.019 245);
-  --radiance: oklch(0.82 0.14 163);
-  --ember: oklch(0.77 0.16 49);
-  --ice: oklch(0.8 0.12 218);
-  --rose: oklch(0.74 0.14 20);
-  --leaf: oklch(0.8 0.13 106);
+  --background: #06070a;
+  --foreground: oklch(0.955 0.005 240);
+  --card: #0b0d12;
+  --card-foreground: oklch(0.955 0.005 240);
+  --popover: #0d1016;
+  --popover-foreground: oklch(0.955 0.005 240);
+  --primary: oklch(0.96 0.004 240);
+  --primary-foreground: oklch(0.11 0.01 250);
+  --secondary: oklch(0.165 0.008 250);
+  --secondary-foreground: oklch(0.93 0.005 240);
+  --muted: oklch(0.145 0.008 250);
+  --muted-foreground: oklch(0.64 0.01 245);
+  --accent: oklch(0.2 0.01 250);
+  --accent-foreground: oklch(0.97 0.003 240);
+  --destructive: oklch(0.62 0.16 24);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.82 0.055 78);
+  --chart-1: oklch(0.84 0.06 78);
+  --chart-2: oklch(0.75 0.08 220);
+  --chart-3: oklch(0.74 0.1 160);
+  --chart-4: oklch(0.7 0.11 22);
+  --chart-5: oklch(0.78 0.09 108);
+  --sidebar: #080a0e;
+  --sidebar-foreground: oklch(0.955 0.005 240);
+  --sidebar-primary: oklch(0.96 0.004 240);
+  --sidebar-primary-foreground: oklch(0.11 0.01 250);
+  --sidebar-accent: oklch(0.19 0.01 250);
+  --sidebar-accent-foreground: oklch(0.96 0.004 240);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.82 0.055 78);
+  --void: #040508;
+  --glass: #0b0d12;
+  /* 3D WebGL PaletteProbe tokens + muted editorial UI accents */
+  --radiance: oklch(0.82 0.065 78);
+  --ember: oklch(0.76 0.11 55);
+  --ice: oklch(0.78 0.075 230);
+  --rose: oklch(0.72 0.12 22);
+  --leaf: oklch(0.76 0.09 145);
 }
 
 .europa-shell {
-  background-color: var(--void);
+  background-color: #06070a;
   color: var(--foreground);
   font-family: var(--font-display);
 }
 
+.font-wordmark {
+  font-family: var(--font-wordmark);
+}
+
+.europa-night-vision {
+  filter: sepia(100%) saturate(420%) hue-rotate(314deg) brightness(0.84) contrast(1.06);
+}
+
+.cosmic-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+.cosmic-scrubber:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.cosmic-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #f4f4f6;
+  border: 2px solid #080a0e;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.cosmic-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
+.cosmic-scrubber::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #f4f4f6;
+  border: 2px solid #080a0e;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.cosmic-scrubber::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
 .europa-grid {
-  background-image:
-    radial-gradient(circle, color-mix(in oklab, var(--ice) 28%, transparent) 1px, transparent 1px),
-    linear-gradient(color-mix(in oklab, var(--ice) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--ice) 7%, transparent) 1px, transparent 1px);
-  background-position: center center;
-  background-size: 34px 34px, 68px 68px, 68px 68px;
-  mask-image: radial-gradient(ellipse at center, black 12%, transparent 76%);
+  display: none;
 }
 
 .glass-panel {
-  background: color-mix(in oklab, var(--glass) 88%, transparent);
-  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
-  box-shadow: 0 22px 70px -34px color-mix(in oklab, var(--void) 94%, transparent);
-  backdrop-filter: blur(24px) saturate(130%);
+  background: rgba(10, 12, 17, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(20px);
 }
 
-.europa-orbit-mark {
-  border: 1px solid color-mix(in oklab, var(--radiance) 74%, transparent);
-  box-shadow: inset 0 0 0 5px color-mix(in oklab, var(--radiance) 7%, transparent),
-    0 0 30px -8px color-mix(in oklab, var(--radiance) 42%, transparent);
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.11);
 }
 
 .europa-token-probe {
@@ -202,16 +252,19 @@
 }
 
 @keyframes europa-pulse {
+
   0%,
   100% {
     box-shadow: 0 0 0 0 color-mix(in oklab, var(--radiance) 24%, transparent);
   }
+
   50% {
     box-shadow: 0 0 0 7px color-mix(in oklab, var(--radiance) 0%, transparent);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -222,15 +275,81 @@
   }
 }
 
+/* Clean observatory navigation controls */
+.scale-nav-button {
+  position: relative;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+/* Zoom controls styling */
+.zoom-control-btn {
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.zoom-control-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.zoom-control-btn:active {
+  transform: scale(0.95);
+}
+
+/* Catalog panel styling */
+.catalog-panel {
+  animation: slideInRight 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Search results dropdown */
+.search-results {
+  animation: slideInDown 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth object label fade */
+.object-label {
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .europa-canvas-layer canvas {
   display: block;
   touch-action: none;
 }
 
 .celestial-artwork {
-  background:
-    radial-gradient(ellipse at 49% 53%, color-mix(in oklab, var(--art-primary) 22%, transparent), transparent 56%),
-    linear-gradient(145deg, color-mix(in oklab, var(--art-secondary) 9%, var(--void)), var(--void));
+  background-color: #06080d;
   isolation: isolate;
 }
 
@@ -239,9 +358,9 @@
   inset: 0;
   content: "";
   pointer-events: none;
-  background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 40%, transparent) 0.7px, transparent 0.9px);
-  background-size: 41px 37px;
-  opacity: 0.3;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0.65px, transparent 0.85px);
+  background-size: 38px 36px;
+  opacity: 0.24;
 }
 
 .celestial-artwork svg {
@@ -251,11 +370,23 @@
   height: 100%;
 }
 
-.celestial-artwork--planet,
-.celestial-artwork--exoplanet {
+.celestial-artwork--planet {
   --art-primary: var(--ice);
   --art-secondary: var(--radiance);
   --art-accent: var(--ember);
+}
+
+.celestial-artwork--moon,
+.celestial-artwork--dwarf-planet {
+  --art-primary: var(--ice);
+  --art-secondary: var(--muted);
+  --art-accent: var(--radiance);
+}
+
+.celestial-artwork--exoplanet {
+  --art-primary: var(--rose);
+  --art-secondary: var(--radiance);
+  --art-accent: var(--ice);
 }
 
 .celestial-artwork--star {
@@ -264,17 +395,22 @@
   --art-accent: var(--ice);
 }
 
-.celestial-artwork--nebula,
-.celestial-artwork--neutron-star {
+.celestial-artwork--nebula {
   --art-primary: var(--ember);
   --art-secondary: var(--rose);
   --art-accent: var(--ice);
 }
 
+.celestial-artwork--neutron-star {
+  --art-primary: var(--ice);
+  --art-secondary: var(--radiance);
+  --art-accent: var(--ember);
+}
+
 .celestial-artwork--black-hole {
   --art-primary: var(--rose);
-  --art-secondary: var(--ice);
-  --art-accent: var(--ember);
+  --art-secondary: var(--ember);
+  --art-accent: var(--ice);
 }
 
 .celestial-artwork--galaxy {
@@ -290,10 +426,78 @@
   --art-accent: var(--radiance);
 }
 
-.celestial-artwork--signal {
+.celestial-artwork--asteroid-belt {
+  --art-primary: var(--ember);
+  --art-secondary: var(--muted);
+  --art-accent: var(--radiance);
+}
+
+.celestial-artwork--signal,
+.celestial-artwork--spacecraft {
   --art-primary: var(--leaf);
   --art-secondary: var(--ember);
   --art-accent: var(--ice);
+}
+
+.celestial-artwork--constellation {
+  --art-primary: var(--ice);
+  --art-secondary: var(--radiance);
+  --art-accent: var(--ember);
+}
+
+/* Animate star artwork glow */
+.celestial-artwork--star svg circle:first-child {
+  animation: art-star-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes art-star-pulse {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* Signal pulse */
+.celestial-artwork--signal svg circle {
+  animation: art-signal-ripple 2s ease-out infinite;
+}
+
+@keyframes art-signal-ripple {
+  0% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 0.55;
+  }
+}
+
+/* Precision dark scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 @layer base {
@@ -305,4 +509,47 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+
+  button,
+  input,
+  textarea,
+  select {
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 1.5px solid rgba(255, 255, 255, 0.45);
+    outline-offset: 2px;
+  }
+}
+
+/* HTML: <div class="loader"></div> */
+.loader {
+  height: 60px;
+  aspect-ratio: 2;
+  border-bottom: 3px solid #524656;
+  position: relative;
+  overflow: hidden;
+}
+.loader:before {
+  content: "";
+  position: absolute;
+  inset: auto 42.5% 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #CF4647;
+  animation:
+    l1-0 .5s cubic-bezier(0,900,1,900) infinite,
+    l1-1  2s linear infinite;
+}
+@keyframes l1-0 {
+  0%,2% {bottom: 0%}
+  98%,to {bottom:.1%}
+}
+@keyframes l1-1 {
+  0% {translate: -500%}
+  to {translate:  500%}
 }
